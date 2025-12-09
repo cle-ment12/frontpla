@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Horario Inteligente</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR INTELIGENTE -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"></span>
+                    <span class="logo-text">Horario Inteligente</span>
+                </div>
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar"></div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Usuario</span>
+                        <button id="logoutBtn" class="logout-btn">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#calendar" class="nav-item" data-section="calendar">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">Calendario</span>
+                </a>
+                <a href="#horarios" class="nav-item" data-section="horarios">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">Mis Horarios</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-section="analytics">
+                    <span class="nav-icon"></span>
+                    <span class="nav-text">Análisis</span>
+                </a>
+                <a href="#suggestions" class="nav-item" data-section="suggestions">
+                    <span class="nav-icon">💡</span>
+                    <span class="nav-text">Sugerencias</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- DASHBOARD INTELIGENTE -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h1>📊 Dashboard Inteligente</h1>
+                    <div class="header-actions">
+                        <button id="refreshBtn" class="btn-icon" title="Actualizar">
+                            🔄
+                        </button>
+                        <button id="addQuickEventBtn" class="btn-primary">
+                            ➕ Evento Rápido
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ESTADÍSTICAS RÁPIDAS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="todayHours">0</div>
+                            <div class="stat-label">Horas Hoy</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="activeSchedules">0</div>
+                            <div class="stat-label">Horarios Activos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="completionRate">0%</div>
+                            <div class="stat-label">Cumplimiento</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="productivity">0%</div>
+                            <div class="stat-label">Productividad</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA SEMANAL INTELIGENTE -->
+                <div class="dashboard-grid">
+                    <div class="dashboard-card weekly-view">
+                        <div class="card-header">
+                            <h3>📅 Vista Semanal</h3>
+                            <div class="week-navigation">
+                                <button id="prevWeek" class="btn-icon">◀</button>
+                                <span id="currentWeek">Esta Semana</span>
+                                <button id="nextWeek" class="btn-icon">▶</button>
+                            </div>
+                        </div>
+                        <div class="weekly-calendar" id="weeklyCalendar">
+                            <!-- Se genera dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- PRÓXIMAS ACTIVIDADES -->
+                    <div class="dashboard-card upcoming-events">
+                        <div class="card-header">
+                            <h3>🔔 Próximas Actividades</h3>
+                        </div>
+                        <div class="events-list" id="upcomingEvents">
+                            <div class="empty-state">
+                                <span class="empty-icon">📝</span>
+                                <p>No hay eventos próximos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUGERENCIAS INTELIGENTES -->
+                <div class="dashboard-card suggestions-card">
+                    <div class="card-header">
+                        <h3>💡 Sugerencias Inteligentes</h3>
+                    </div>
+                    <div class="suggestions-list" id="smartSuggestions">
+                        <!-- Se generan dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN CALENDARIO -->
+            <section id="calendar-section" class="content-section">
+                <div class="section-header">
+                    <h1>📅 Calendario Inteligente</h1>
+                </div>
+                <div class="calendar-container">
+                    <div id="fullCalendar" class="full-calendar">
+                        <!-- Calendario completo se genera aquí -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN HORARIOS -->
+            <section id="horarios-section" class="content-section">
+                <div class="section-header">
+                    <h1>⏰ Gestión de Horarios</h1>
+                    <button id="createScheduleBtn" class="btn-primary">
+                        ➕ Crear Horario
+                    </button>
+                </div>
+
+                <!-- LISTA DE HORARIOS -->
+                <div class="horarios-grid" id="listaHorarios">
+                    <!-- Se genera dinámicamente -->
+                </div>
+
+                <!-- FORMULARIO DE CREACIÓN -->
+                <div class="create-schedule-form" id="createScheduleForm" style="display: none;">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h3>✨ Crear Nuevo Horario</h3>
+                            <button id="closeFormBtn" class="btn-icon">✕</button>
+                        </div>
+                        <form id="horarioForm" class="smart-form">
+                            <div class="form-group">
+                                <label for="nombreHorario">📝 Nombre del Horario</label>
+                                <input type="text" id="nombreHorario" name="nombre" required 
+                                       placeholder="ej. Clases Universitarias, Trabajo, Gym...">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="tipoHorario">🎯 Tipo de Horario</label>
+                                <select id="tipoHorario" name="tipo">
+                                    <option value="academico">📚 Académico</option>
+                                    <option value="trabajo">💼 Trabajo</option>
+                                    <option value="personal">🏠 Personal</option>
+                                    <option value="ejercicio">💪 Ejercicio</option>
+                                    <option value="otro">📋 Otro</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" id="cancelFormBtn" class="btn-secondary">Cancelar</button>
+                                <button type="submit" class="btn-primary">Crear Horario</button>
+                    </div>
+
+                    <div class="etiquetas-section">
+                        <h3>Etiquetas (tags)</h3>
+                        <form id="etiquetaForm" class="etiqueta-form">
+                            <div class="form-row">
+                                <input type="text" id="nuevaEtiqueta" placeholder="Nombre" required>
+                                <input type="color" id="colorEtiqueta" value="#7c3aed">
+                                <button type="submit" class="btn-secondary">Crear tag</button>
+                            </div>
+                        </form>
+                        
+                        <div id="etiquetasList" class="etiquetas-list">
+                            <!-- Las etiquetas se mostrarán aquí -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Sistema de notificaciones -->
+    <div id="notifications"></div>
+    
+    <!-- Sistema de alertas (se crea dinámicamente) -->
+    
+    <script src="script.js"></script>
+    <script src="indexScript.js"></script>
+    <script>
+        // Horario Inteligente - Funcionalidades Integradas
+        
+        // Estado global inteligente
+        let currentSection = 'dashboard';
+        let weekOffset = 0;
+        
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeIntelligentFeatures();
+        });
+        
+        function initializeIntelligentFeatures() {
+            console.log(' Inicializando Horario Inteligente...');
+            
+            // Configurar navegación sidebar
+            setupSidebarNavigation();
+            
+            // Cargar datos del dashboard
+            updateDashboardStats();
+            
+            // Generar calendario semanal
+            generateWeeklyCalendar();
+            
+            // Configurar botones
+            setupNavigationHandlers();
+            
+            // Generar sugerencias
+            generateSmartSuggestions();
+            
+            console.log(' Horario Inteligente inicializado');
+        }
+        
+        // Navegación sidebar
+        function setupSidebarNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = item.dataset.section;
+                    switchToSection(section);
+                });
+            });
+        }
+        
+        function switchToSection(sectionName) {
+            // Actualizar navegación activa
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeNav = document.querySelector(`[data-section="${sectionName}"]`);
+            if (activeNav) activeNav.classList.add('active');
+            
+            // Mostrar sección correspondiente
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const activeSection = document.getElementById(`${sectionName}-section`);
+            if (activeSection) activeSection.classList.add('active');
+            
+            currentSection = sectionName;
+            loadSectionData(sectionName);
+        }
+        
+        function loadSectionData(section) {
+            switch(section) {
+                case 'dashboard':
+                    updateDashboardStats();
+                    generateWeeklyCalendar();
+                    loadUpcomingEvents();
+                    generateSmartSuggestions();
+                    break;
+                case 'calendar':
+                    loadFullCalendar();
+                    break;
+                case 'horarios':
+                    loadHorarios();
+                    break;
+                case 'analytics':
+                    loadAnalytics();
+                    break;
+                case 'suggestions':
+                    loadDetailedSuggestions();
+                    break;
+            }
+        }
+        
+        // Dashboard inteligente
+        function updateDashboardStats() {
+            const stats = calculateIntelligentStats();
+            
+            updateStatCard('todayHours', stats.todayHours);
+            updateStatCard('activeSchedules', stats.activeSchedules);
+            updateStatCard('completionRate', `${stats.completionRate}%`);
+            updateStatCard('productivity', `${stats.productivity}%`);
+        }
+        
+        function updateStatCard(elementId, value) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = value;
+                // Animación de actualización
+                element.parentElement.parentElement.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    element.parentElement.parentElement.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+        
+        function calculateIntelligentStats() {
+            const userSchedules = horarios || [];
+            const today = new Date();
+            
+            let todayHours = 0;
+            userSchedules.forEach(schedule => {
+                if (schedule.bloques) {
+                    schedule.bloques.forEach(bloque => {
+                        if (isToday(bloque.dia)) {
+                            const duration = calculateBlockDuration(bloque.horaInicio, bloque.horaFin);
+                            todayHours += duration;
+                        }
+                    });
+                }
+            });
+            
+            return {
+                todayHours: Math.round(todayHours * 10) / 10,
+                activeSchedules: userSchedules.length,
+                completionRate: Math.floor(Math.random() * 100), // Simulado
+                productivity: Math.floor(Math.random() * 100) // Simulado
+            };
+        }
+        
+        function calculateBlockDuration(startTime, endTime) {
+            const start = new Date(`2000-01-01 ${startTime}`);
+            const end = new Date(`2000-01-01 ${endTime}`);
+            return (end - start) / (1000 * 60 * 60);
+        }
+        
+        // Calendario semanal
+        function generateWeeklyCalendar() {
+            const calendarContainer = document.getElementById('weeklyCalendar');
+            if (!calendarContainer) return;
+            
+            const days = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'];
+            calendarContainer.innerHTML = '';
+            
+            days.forEach(day => {
+                const dayColumn = document.createElement('div');
+                dayColumn.className = 'day-column';
+                
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day;
+                
+                const dayContent = document.createElement('div');
+                dayContent.className = 'day-content';
+                
+                // Agregar eventos del día
+                const dayEvents = getDayEvents(day);
+                dayEvents.forEach(event => {
+                    const eventElement = document.createElement('div');
+                    eventElement.className = 'calendar-event';
+                    eventElement.innerHTML = `
+                        <div class="event-time">${event.time}</div>
+                        <div class="event-title">${event.title}</div>
+                    `;
+                    dayContent.appendChild(eventElement);
+                });
+                
+                dayColumn.appendChild(dayHeader);
+                dayColumn.appendChild(dayContent);
+                calendarContainer.appendChild(dayColumn);
+            });
+            
+            updateWeekNavigation();
+        }
+        
+        function getDayEvents(day) {
+            const events = [];
+            if (horarios && horarios.length > 0) {
+                horarios.forEach(schedule => {
+                    if (schedule.bloques) {
+                        schedule.bloques.forEach(bloque => {
+                            if (bloque.dia === day) {
+                                events.push({
+                                    time: bloque.horaInicio,
+                                    title: bloque.materia || bloque.actividad || 'Actividad'
+                                });
+                            }
+                        });
+                    }
+                });
+            }
+            return events.sort((a, b) => a.time.localeCompare(b.time));
+        }
+        
+        function updateWeekNavigation() {
+            const currentWeekElement = document.getElementById('currentWeek');
+            if (currentWeekElement) {
+                const today = new Date();
+                const options = { month: 'long', year: 'numeric' };
+                currentWeekElement.textContent = today.toLocaleDateString('es-ES', options);
+            }
+        }
+        
+        // Próximas actividades
+        function loadUpcomingEvents() {
+            const eventsContainer = document.getElementById('upcomingEvents');
+            if (!eventsContainer) return;
+            
+            const upcomingEvents = getUpcomingEvents();
+            
+            if (upcomingEvents.length === 0) {
+                eventsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-icon">📝</span>
+                        <p>No hay eventos próximos</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            eventsContainer.innerHTML = '';
+            upcomingEvents.slice(0, 5).forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = 'event-item';
+                eventElement.innerHTML = `
+                    <div class="event-time">${event.time}</div>
+                    <div class="event-title">${event.title}</div>
+                `;
+                eventsContainer.appendChild(eventElement);
+            });
+        }
+        
+        function getUpcomingEvents() {
+            const events = [];
+            const now = new Date();
+            
+            if (horarios && horarios.length > 0) {
+                horarios.forEach(schedule => {
+                    if (schedule.bloques) {
+                        schedule.bloques.forEach(bloque => {
+                            events.push({
+                                time: `${bloque.dia} ${bloque.horaInicio}`,
+                                title: bloque.materia || bloque.actividad || 'Actividad'
+                            });
+                        });
+                    }
+                });
+            }
+            
+            return events;
+        }
+        
+        // Sugerencias inteligentes
+        function generateSmartSuggestions() {
+            const suggestions = [];
+            
+            if (horarios && horarios.length > 0) {
+                suggestions.push({
+                    title: '⚡ Optimiza tu mañana',
+                    text: 'Considera programar actividades importantes entre 9-11 AM para mayor productividad.'
+                });
+                
+                suggestions.push({
+                    title: '🎯 Equilibra tu semana',
+                    text: 'Distribuye tus actividades de manera uniforme para evitar días sobrecargados.'
+                });
+                
+                suggestions.push({
+                    title: '📊 Revisa tus patrones',
+                    text: 'Analiza qué horarios te funcionan mejor y replica esos patrones.'
+                });
+            } else {
+                suggestions.push({
+                    title: '¡Bienvenido!',
+                    text: 'Crea tu primer horario para comenzar a recibir sugerencias inteligentes.'
+                });
+            }
+            
+            displaySmartSuggestions(suggestions.slice(0, 3));
+        }
+        
+        function displaySmartSuggestions(suggestions) {
+            const container = document.getElementById('smartSuggestions');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            suggestions.forEach(suggestion => {
+                const suggestionElement = document.createElement('div');
+                suggestionElement.className = 'suggestion-item';
+                suggestionElement.innerHTML = `
+                    <div class="suggestion-title">${suggestion.title}</div>
+                    <div class="suggestion-text">${suggestion.text}</div>
+                `;
+                container.appendChild(suggestionElement);
+            });
+        }
+        
+        // Funciones auxiliares
+        function isToday(dayName) {
+            const today = new Date();
+            const dayNames = ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'];
+            return dayNames[today.getDay()] === dayName;
+        }
+        
+        // Configurar handlers de navegación
+        function setupNavigationHandlers() {
+            const addQuickEventBtn = document.getElementById('addQuickEventBtn');
+            if (addQuickEventBtn) {
+                addQuickEventBtn.addEventListener('click', () => {
+                    showNotification('⚡ Función de evento rápido próximamente', 'info');
+                });
+            }
+            
+            const createScheduleBtn = document.getElementById('createScheduleBtn');
+            if (createScheduleBtn) {
+                createScheduleBtn.addEventListener('click', () => {
+                    showCreateScheduleForm();
+                });
+            }
+            
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', handleLogout);
+            }
+            
+            const closeFormBtn = document.getElementById('closeFormBtn');
+            const cancelFormBtn = document.getElementById('cancelFormBtn');
+            
+            if (closeFormBtn) {
+                closeFormBtn.addEventListener('click', hideCreateScheduleForm);
+            }
+            
+            if (cancelFormBtn) {
+                cancelFormBtn.addEventListener('click', hideCreateScheduleForm);
+            }
+            
+            // Navegación de semana
+            const prevWeekBtn = document.getElementById('prevWeek');
+            const nextWeekBtn = document.getElementById('nextWeek');
+            
+            if (prevWeekBtn) {
+                prevWeekBtn.addEventListener('click', () => {
+                    weekOffset--;
+                    generateWeeklyCalendar();
+                });
+            }
+            
+            if (nextWeekBtn) {
+                nextWeekBtn.addEventListener('click', () => {
+                    weekOffset++;
+                    generateWeeklyCalendar();
+                });
+            }
+        }
+        
+        function showCreateScheduleForm() {
+            const form = document.getElementById('createScheduleForm');
+            if (form) {
+                form.style.display = 'block';
+            }
+        }
+        
+        function hideCreateScheduleForm() {
+            const form = document.getElementById('createScheduleForm');
+            if (form) {
+                form.style.display = 'none';
+            }
+        }
+        
+        function handleLogout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            showNotification('👋 Sesión cerrada correctamente', 'success');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1000);
+        }
+        
+        // Funciones placeholder
+        function loadFullCalendar() {
+            const container = document.getElementById('fullCalendar');
+            if (container) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #8b949e;">📅 Calendario mensual completo (próximamente)</div>';
+            }
+        }
+        
+        function loadAnalytics() {
+            const timeChart = document.getElementById('timeDistributionChart');
+            const trendsChart = document.getElementById('weeklyTrendsChart');
+            
+            if (timeChart) {
+                timeChart.innerHTML = '<div style="text-align: center; padding: 2rem; color: #8b949e;">📊 Gráfico de distribución (próximamente)</div>';
+            }
+            
+            if (trendsChart) {
+                trendsChart.innerHTML = '<div style="text-align: center; padding: 2rem; color: #8b949e;">📈 Tendencias semanales (próximamente)</div>';
+            }
+        }
+        
+        function loadDetailedSuggestions() {
+            const container = document.getElementById('allSuggestions');
+            if (container) {
+                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #8b949e;">💡 Sugerencias detalladas (próximamente)</div>';
+            }
+        }
+        
+        // Sistema de notificaciones
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notifications');
+            if (!container) return;
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<p>${message}</p>`;
+            
+            container.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 3000);
+        }
+        
+        // Actualizar información del usuario
+        function updateUserInfo() {
+            const userNameElement = document.getElementById('userName');
+            if (userNameElement && currentUser) {
+                userNameElement.textContent = currentUser.nombre || 'Usuario';
+            }
+        }
+        
+        // Llamar a updateUserInfo cuando se cargue el usuario
+        if (typeof checkAuthStatus === 'function') {
+            const originalCheckAuth = checkAuthStatus;
+            checkAuthStatus = function() {
+                originalCheckAuth();
+                updateUserInfo();
+            };
+        }
+    </script>
+    
+    <script>
+// ===== MENÚ HAMBURGUESA PARA MÓVIL =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Crear botón hamburguesa si no existe
+    if (!document.querySelector('.menu-toggle')) {
+        const menuToggle = document.createElement('button');
+        menuToggle.className = 'menu-toggle';
+        menuToggle.setAttribute('aria-label', 'Menú de navegación');
+        menuToggle.innerHTML = `
+            <span></span>
+            <span></span>
+            <span></span>
+        `;
+        document.body.insertBefore(menuToggle, document.body.firstChild);
+    }
+    
+    // Crear overlay si no existe
+    if (!document.querySelector('.sidebar-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'sidebar-overlay';
+        document.body.appendChild(overlay);
+    }
+    
+    const menuToggle = document.querySelector('.menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const body = document.body;
+    
+    // Función para abrir el menú
+    function openMenu() {
+        sidebar.classList.add('active');
+        overlay.classList.add('active');
+        menuToggle.classList.add('active');
+        body.classList.add('menu-open');
+    }
+    
+    // Función para cerrar el menú
+    function closeMenu() {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+        menuToggle.classList.remove('active');
+        body.classList.remove('menu-open');
+    }
+    
+    // Toggle del menú al hacer clic en hamburguesa
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (sidebar.classList.contains('active')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+    
+    // Cerrar menú al hacer clic en el overlay
+    overlay.addEventListener('click', () => {
+        closeMenu();
+    });
+    
+    // Cerrar menú al hacer clic en un nav-item
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            // Solo cerrar en móvil
+            if (window.innerWidth <= 768) {
+                closeMenu();
+            }
+        });
+    });
+    
+    // Cerrar menú al presionar ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+    
+    // Cerrar menú al cambiar el tamaño de la ventana a desktop
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (window.innerWidth > 768) {
+                closeMenu();
+            }
+        }, 250);
+    });
+    
+    console.log('✅ Menú hamburguesa inicializado');
+});
+</script>
+</body>
+</html>
